@@ -21,6 +21,27 @@ metadata:
 Not for: a single change (just do it), or work needing the user's hands mid-task (a fleet
 cannot ask questions — see Pitfalls).
 
+## Relationship to existing skills
+
+This is **not** a third orchestration system. Two skills already own most of the ground, and
+they win on conflict:
+
+| Skill | Owns |
+|---|---|
+| `subagent-driven-development` (352 lines) | the `delegate_task` process itself: task granularity, 2-stage review, red flags |
+| `kanban-orchestrator` / `kanban-worker` | durable, multi-profile fleets on the board: decomposition, anti-temptation rules, recovery |
+
+What agent-crew adds that neither has — and the only reason to load it:
+
+1. **One git worktree per task** (`fm/<id>`), with teardown and pruning.
+2. **Two task shapes**, ship vs scout, decided at intake.
+3. **The authority table** (`pr` / `gate` / `local`) and what "merge it" does and does not grant.
+
+So: running a plan through subagents in one repo → load `subagent-driven-development` and take
+this skill's worktree + authority sections. Multi-day work across profiles → the board skills
+then this one for isolation. Loading all three at once is a smell; if you cannot say which one
+owns the current step, you have over-loaded the fleet.
+
 ## The contract
 
 You are the **first mate**; the user is the **captain**. They talk to one agent, you run the
